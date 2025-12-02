@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Земной Шар</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container"></div>
+    <div id="info">
+        <h1>Мои Путешествия</h1>
+        <p>Перетаскивайте мышью для вращения</p>
+        <p>Колесико мыши для масштабирования</p>
+    </div>
+    <div id="travel-form">
+        <h2>Мои Путешествия 2024</h2>
+        <div id="stats" class="stats-panel">
+            <div class="stat-item">
+                <div class="stat-value" id="total-travels">0</div>
+                <div class="stat-label">Путешествий</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="total-cities">0</div>
+                <div class="stat-label">Городов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="total-distance">0</div>
+                <div class="stat-label">км</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Маршрут (города через запятую):</label>
+            <input type="text" id="cities-input" placeholder="Москва, Париж, Лондон, Берлин">
+            <small class="hint">Введите города через запятую</small>
+        </div>
+        <div class="form-group">
+            <label>Способ перемещения:</label>
+            <select id="transport-type">
+                <option value="plane">✈️ Самолёт</option>
+                <option value="train">🚂 Поезд</option>
+                <option value="car">🚗 Машина</option>
+            </select>
+        </div>
+        <button id="add-travel-btn">➕ Добавить маршрут</button>
+        <div class="button-group">
+            <button id="animate-btn">▶️ Анимировать все</button>
+            <button id="clear-btn">🗑️ Очистить</button>
+        </div>
+        <div class="export-group">
+            <button id="export-btn">💾 Экспорт</button>
+            <button id="import-btn">📥 Импорт</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;">
+        </div>
+        <div id="travels-list"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>
+        // Fallback для OrbitControls если CDN не загрузился
+        if (typeof THREE.OrbitControls === 'undefined') {
+            THREE.OrbitControls = function(camera, domElement) {
+                this.object = camera;
+                this.domElement = domElement;
+                this.enableDamping = false;
+                this.dampingFactor = 0.05;
+                this.minDistance = 8;
+                this.maxDistance = 30;
+                this.enablePan = false;
+                this.update = function() {};
+            };
+        }
+    </script>
+    <script src="globe.js"></script>
+</body>
+</html>
+
